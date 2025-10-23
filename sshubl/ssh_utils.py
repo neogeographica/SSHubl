@@ -257,16 +257,19 @@ def mount_sshfs(
     if mount_path is None:
         mount_path = mounts_path / str(identifier) / f"{remote_path.name}_{uuid.uuid4()}"
     mount_path.mkdir(parents=True, exist_ok=True)
+    mount_args = _settings().get("mount_args", []).copy()
+    if _settings().get("mount_follow_symlinks", True):
+        mount_args.append("-ofollow_symlinks")
 
     try:
         subprocess.check_call(
             get_base_ssh_cmd(
                 identifier,
                 (
+                    # custom arguments + follow_symlinks
+                    *mount_args,
                     # enable local permissions check
                     "-odefault_permissions",
-                    # follow symlinks on the server
-                    "-ofollow_symlinks",
                     # map remote user UID/GID to current user
                     "-oidmap=user",
                     f"-ouid={os.getuid()}",

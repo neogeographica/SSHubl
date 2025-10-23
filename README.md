@@ -75,6 +75,11 @@ Open your command palette and type in `SSHubl` to select `Connect to server`. On
 	"ssh_options": {
 		//"ConnectTimeout": 30,
 	},
+	// Whether the sshfs mount should follow symlinks. Set to false to avoid
+	// issues with symlink cycles.
+	"mount_follow_symlinks": true,
+	// Custom additional arguments to pass to sshfs mount command
+	"mount_args": [],
 	// Custom login timeout (for pexpect)
 	"ssh_login_timeout": 10,
 	// Set to `false` to disable host authentication for loopback addresses (cf. NoHostAuthenticationForLocalhost)
